@@ -1,0 +1,48 @@
+# PoC override (2026-05-19) — stack mínima para laptop
+#
+# Objetivo: subir só gateway (1 réplica) + redis, com SQLite no lugar do Postgres.
+# Footprint estimado: <1.5 GB RAM, 1 CPU.
+#
+# Subir:    docker compose up -d gateway redis
+# Derrubar: docker compose down
+
+services:
+  # Redis: usado para sessões/cache. Não expor ao host (Redis local na 6379).
+  redis:
+    ports: !reset []
+
+  # Gateway: 1 réplica, expor porta direto (sem nginx), SQLite via DATABASE_URL do .env
+  gateway:
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1500M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    ports:
+      - "4444:4444"
+    depends_on: !reset
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+
+  # ─── Services desabilitados via profile inexistente ──────────────────
+  postgres:
+    profiles: ["disabled"]
+  pgbouncer:
+    profiles: ["disabled"]
+  migration:
+    profiles: ["disabled"]
+  nginx:
+    profiles: ["disabled"]
+  fast_time_server:
+    profiles: ["disabled"]
+  register_fast_time:
+    profiles: ["disabled"]
+  register_fast_time_sse:
+    profiles: ["disabled"]

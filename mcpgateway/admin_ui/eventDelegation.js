@@ -223,6 +223,7 @@ function handleDelegatedKeydown(event) {
  * @param {Event} event - The focus event
  */
 function handleDelegatedFocus(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-focus]');
   if (!target) return;
 
@@ -237,6 +238,7 @@ function handleDelegatedFocus(event) {
  * @param {Event} event - The blur event
  */
 function handleDelegatedBlur(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-blur]');
   if (!target) return;
 
