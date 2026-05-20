@@ -116,6 +116,7 @@ function executeAction(action, args, event, eventFirst = false) {
  * @param {Event} event - The click event
  */
 function handleDelegatedClick(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-click]');
   if (!target) return;
 
@@ -143,6 +144,7 @@ function handleDelegatedClick(event) {
  * @param {Event} event - The input event
  */
 function handleDelegatedInput(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-input]');
   if (!target) return;
 
@@ -162,6 +164,7 @@ function handleDelegatedInput(event) {
  * @param {Event} event - The change event
  */
 function handleDelegatedChange(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-change]');
   if (!target) return;
 
@@ -185,6 +188,7 @@ function handleDelegatedChange(event) {
  * @param {Event} event - The submit event
  */
 function handleDelegatedSubmit(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-submit]');
   if (!target) return;
 
@@ -209,6 +213,7 @@ function handleDelegatedSubmit(event) {
  * @param {Event} event - The keydown event
  */
 function handleDelegatedKeydown(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-keydown]');
   if (!target) return;
 
@@ -253,6 +258,7 @@ function handleDelegatedBlur(event) {
  * @param {Event} event - The reset event
  */
 function handleDelegatedReset(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const target = event.target.closest('[data-action-reset]');
   if (!target) return;
 
@@ -344,6 +350,7 @@ function autoResizeTextarea(event) {
  * @param {Event} event - Click event
  */
 function removeClosestFixed(event) {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const el = event.target.closest('.fixed');
   if (el) el.remove();
 }
