@@ -325,7 +325,7 @@
       window.htmxConfig.inlineScriptNonce = "{{ csp_nonce(request) }}";
 
       // Server-rendered feature flags so JS init can skip widgets whose
-      // HTML is gated behind {% if feature_enabled %} in this template.
+      // HTML is gated behind Jinja "if feature_enabled" blocks below.
       window.ADMIN_FEATURES = {
         toolopsEnabled: {{ toolops_enabled | tojson }},
         grpcEnabled: {{ grpc_enabled | tojson }},
