@@ -323,6 +323,18 @@
       // This allows hx-on:* attributes to work with strict CSP
       window.htmxConfig = window.htmxConfig || {};
       window.htmxConfig.inlineScriptNonce = "{{ csp_nonce(request) }}";
+
+      // Server-rendered feature flags so JS init can skip widgets whose
+      // HTML is gated behind {% if feature_enabled %} in this template.
+      window.ADMIN_FEATURES = {
+        toolopsEnabled: {{ toolops_enabled | tojson }},
+        grpcEnabled: {{ grpc_enabled | tojson }},
+        a2aEnabled: {{ a2a_enabled | tojson }},
+        llmchatEnabled: {{ llmchat_enabled | tojson }},
+        catalogEnabled: {{ catalog_enabled | tojson }},
+        observabilityEnabled: {{ observability_enabled | tojson }},
+        performanceEnabled: {{ performance_enabled | tojson }}
+      };
     </script>
     <script src="{{ root_path }}/static/{{ bundle_js }}"></script>
     {% if is_admin %}

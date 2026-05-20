@@ -1762,7 +1762,10 @@ export const loadTools = async function () {
     return;
   }
 
-  const toolBody = safeGetElement("toolBody");
+  // #toolBody lives inside toolops_partial.html, injected by HTMX into
+  // #tool-ops-main-content-wrapper. Absent when toolops feature is off or
+  // before the first HTMX swap settles — handled below.
+  const toolBody = safeGetElement("toolBody", true);
   console.log("Loading tools...");
   try {
     if (toolBody !== null) {

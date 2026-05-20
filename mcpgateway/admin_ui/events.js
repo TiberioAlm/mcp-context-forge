@@ -136,6 +136,10 @@ import {
 
   // Executes MCP tools via SSE streaming. Streams results to UI textarea.
   document.addEventListener("DOMContentLoaded", () => {
+    // Tool Ops section is gated by {% if toolops_enabled %} in admin.html;
+    // skip the entire setup when the feature is off.
+    if (!window.ADMIN_FEATURES?.toolopsEnabled) return;
+
     // Use #tool-ops-main-content-wrapper as the event delegation target because
     // #toolBody gets replaced by HTMX swaps. The wrapper survives swaps.
     const toolOpsWrapper = safeGetElement("tool-ops-main-content-wrapper");
@@ -327,7 +331,7 @@ import {
       // Update the selected tools list UI
       updateSelectedList();
     };
-    // Button listeners
+    // Button listeners — Tool Ops gating already returned early above
     const enrichToolsBtn = safeGetElement("enrichToolsBtn");
 
     if (enrichToolsBtn !== null) {

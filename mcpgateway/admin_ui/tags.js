@@ -67,7 +67,13 @@ export const extractAvailableTags = function (entityType) {
  * @param {string} entityType - The entity type
  */
 export const updateAvailableTags = function (entityType) {
-  const availableTagsContainer = safeGetElement(`${entityType}-available-tags`);
+  // Only the catalog panel ships a "${entityType}-available-tags" container
+  // today. updateAvailableTags is invoked for every entity on HTMX swap, so
+  // absent containers are the common case, not an error — suppress warning.
+  const availableTagsContainer = safeGetElement(
+    `${entityType}-available-tags`,
+    true,
+  );
   if (!availableTagsContainer) {
     return;
   }
@@ -255,12 +261,14 @@ export const clearTagFilter = function (entityType) {
  * Initialize tag filtering for all entity types on page load
  */
 export const initializeTagFiltering = function () {
+  // "servers" was renamed to "catalog" in admin.html (tab id is now
+  // tab-catalog). Keeping "servers" here looks up tab-servers which no
+  // longer exists.
   const entityTypes = [
     "catalog",
     "tools",
     "resources",
     "prompts",
-    "servers",
     "gateways",
     "a2a-agents",
   ];
@@ -269,8 +277,10 @@ export const initializeTagFiltering = function () {
     // Update available tags on page load
     updateAvailableTags(entityType);
 
-    // Set up event listeners for tab switching to refresh tags
-    const tabButton = safeGetElement(`tab-${entityType}`);
+    // Tab buttons live in admin.html under feature-gated nav items
+    // (e.g., tab-a2a-agents only renders when a2a_enabled); a missing
+    // tab is expected, not a bug.
+    const tabButton = safeGetElement(`tab-${entityType}`, true);
     if (tabButton) {
       tabButton.addEventListener("click", () => {
         // Delay to ensure tab content is visible

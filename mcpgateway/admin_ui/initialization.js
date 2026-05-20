@@ -122,11 +122,10 @@ export const initializeCodeMirrorEditors = function () {
       mode: "application/json",
       varName: "editToolOutputSchemaEditor",
     },
-    {
-      id: "edit-resource-content",
-      mode: "text/plain",
-      varName: "editResourceContentEditor",
-    },
+    // edit-resource-content textarea is currently commented out in
+    // admin.html (around line 9268); the CodeMirror init was orphaned.
+    // Re-enable both together if the resource edit modal regains its
+    // content textarea.
     {
       id: "edit-prompt-template",
       mode: "text/plain",
@@ -498,7 +497,9 @@ export const setupFormHandlers = function () {
   registerFormListeners("edit-tool-form", handleEditToolFormSubmit, true);
   registerFormListeners("edit-gateway-form", handleEditGatewayFormSubmit, true);
   registerFormListeners("edit-a2a-agent-form", handleEditA2AAgentFormSubmit, true);
-  registerFormListeners("add-grpc-service-form", handleGrpcServiceFormSubmit);
+  if (window.ADMIN_FEATURES?.grpcEnabled) {
+    registerFormListeners("add-grpc-service-form", handleGrpcServiceFormSubmit);
+  }
 
   // Setup search functionality for selectors
   setupSelectorSearch();
@@ -911,7 +912,9 @@ export const initializeTabState = function () {
     "show-inactive-tools-toolops": "toolops",
   };
   Object.entries(checkboxTableMap).forEach(([id, tableName]) => {
-    const checkbox = safeGetElement(id);
+    // Each checkbox lives inside its tab panel; absent panels (feature gated
+    // or hidden_sections) are expected, not a bug — suppress noisy warning.
+    const checkbox = safeGetElement(id, true);
     if (checkbox) {
       // Prefer namespaced param, fall back to legacy if present,
       // otherwise preserve the HTML default (checked attribute)
